@@ -12,7 +12,11 @@ const FIREBASE_PROJECT_ID = "honeymoonproject2026";
 const PUBLIC_BASE_URL = "https://pub-8d59c3a05ec1482eae3fde9f258ca00a.r2.dev";
 
 // Domaines autorisés à appeler ce Worker depuis un navigateur.
+// L'ancien domaine Vercel est laissé pendant la transition ; à retirer une
+// fois que tu es sûr que plus personne ne charge le site depuis vercel.app.
 const ALLOWED_ORIGINS = [
+  "https://honeymooncherry.com",
+  "https://www.honeymooncherry.com",
   "https://honeymoonofficiel.vercel.app",
 ];
 
