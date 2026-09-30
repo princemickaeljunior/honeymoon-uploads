@@ -9,7 +9,9 @@
  */
 
 const FIREBASE_PROJECT_ID = "honeymoonproject2026";
-const PUBLIC_BASE_URL = "https://pub-8d59c3a05ec1482eae3fde9f258ca00a.r2.dev";
+// Domaine personnalisé du bucket R2 (production). L'ancienne adresse
+// https://pub-8d59c3a05ec1482eae3fde9f258ca00a.r2.dev reste active pour les anciens fichiers.
+const PUBLIC_BASE_URL = "https://media.honeymooncherry.com";
 
 // Domaines autorisés à appeler ce Worker depuis un navigateur.
 // L'ancien domaine Vercel est laissé pendant la transition ; à retirer une
