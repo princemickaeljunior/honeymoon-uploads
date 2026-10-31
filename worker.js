@@ -41,7 +41,8 @@ const PRIVATE_FOLDER_RULES = [
   /^paid_(photos|videos|audios)_/,
   /^contracts_/,
   /^reports$/,
-  /^custom-orders_/
+  /^custom-orders_/,
+  /^kyc_/ // pièces d'identité + selfies des créatrices : admin (et la créatrice elle-même) uniquement
 ];
 
 /* ---------------- utilitaires ---------------- */
@@ -367,6 +368,7 @@ export default {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders(origin) });
     try {
+      if (request.method === "GET" && url.pathname === "/caps") return json({ private: ["paid", "contracts", "reports", "custom-orders", "kyc"] }, 200, origin);
       if (request.method === "GET" && url.pathname.indexOf("/m/") === 0) return await handleServe(request, env, url);
       if (request.method === "POST" && url.pathname === "/sign") return await handleSign(request, env, origin);
       if (request.method === "POST" && url.pathname === "/migrate") return await handleMigrate(request, env, origin);
